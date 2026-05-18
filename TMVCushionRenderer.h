@@ -38,10 +38,6 @@
 
 - (void) renderCushionInBitmap: (NSBitmapImageRep*) bitmap;
 - (void) renderCushionInBitmapGeneric: (NSBitmapImageRep*) bitmap;
-#ifdef __ppc__
-- (void) renderCushionInBitmapPPC603: (NSBitmapImageRep*) bitmap; //PowerPC optimzed version (603+) double precision
-- (void) renderCushionInBitmapPPC603Single: (NSBitmapImageRep*) bitmap; //PowerPC optimzed version (603+) single precision
-#endif //__ppc__
 
 + (void) normalizeColorRed: (CGFloat*) red green: (CGFloat*) green blue: (CGFloat*) blue;
 + (NSColor*) normalizeColor: (NSColor*) color;

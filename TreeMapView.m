@@ -165,7 +165,7 @@ NSString *TMVTouchedItem = @"TreeMapViewTouchedItem"; //key for touched item in 
             // draw image slightly dimmed
             [image drawInRect: [self bounds]
                      fromRect: NSMakeRect( 0, 0, imageSize.width, imageSize.height )
-                    operation: NSCompositeCopy
+                    operation: NSCompositingOperationCopy
                      fraction: 0.6/*requestedAlpha*/
                respectFlipped: YES
                         hints: nil];
@@ -202,7 +202,7 @@ NSString *TMVTouchedItem = @"TreeMapViewTouchedItem"; //key for touched item in 
         
         [image drawInRect: rect
                  fromRect: rect
-                operation: NSCompositeCopy
+                operation: NSCompositingOperationCopy
                  fraction: 1/*requestedAlpha*/
            respectFlipped: YES
                     hints: nil];
@@ -516,21 +516,13 @@ NSString *TMVTouchedItem = @"TreeMapViewTouchedItem"; //key for touched item in 
     return _zoomer != nil;
 }
 
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-implementations"
 - (NSString *) view: (NSView *) view stringForToolTip: (NSToolTipTag) tag point: (NSPoint) point userData: (void *) userData
 {
-	//tooltips don't work satisfyingly, so disable them
 	return nil;
-/*
-	if ( delegate != nil && [delegate respondsToSelector: @selector(treeMapView: getToolTipByItem:)] )
-    {
-        TMVItem *childRenderer = [self cellIdByPoint: point inViewCoords: YES];
-
-        return [delegate treeMapView: self getToolTipByItem: [childRenderer item]];
-    }
-    else
-        return @"";
- */
 }
+#pragma clang diagnostic pop
 - (void) viewDidEndLiveResize
 {
     [self addToolTipRect: [self bounds] owner: self userData: nil];
