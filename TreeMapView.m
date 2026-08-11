@@ -484,6 +484,9 @@ NSString *TMVTouchedItem = @"TreeMapViewTouchedItem"; //key for touched item in 
 	NSAssert( [path count] > 0, @"path must contain at least 1 component" );
 	
 	NSRect viewBounds = [self bounds];
+	// the tree map item renderers work in the coordinate system of the window's backing store,
+	// so convert the rect coordinates
+	viewBounds = [self convertRectToBackingRespectingFlipped: viewBounds];
 	
 	//reload and render content
 	[self reloadData];
@@ -557,7 +560,7 @@ NSString *TMVTouchedItem = @"TreeMapViewTouchedItem"; //key for touched item in 
 //we're about to get the input focus, so invalidate the area of the focus rect
 - (BOOL) becomeFirstResponder
 {
-	if ( ![super resignFirstResponder] )
+	if ( ![super becomeFirstResponder] )
 		return NO;
 
 	[self setKeyboardFocusRingNeedsDisplayInRect: [self visibleRect]];
